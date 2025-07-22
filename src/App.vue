@@ -1,9 +1,13 @@
 <template>
   <div>
-    <div class="text-3xl font-bold underline">Hello World!</div>
+    <TheHeader />
+    <TheView />
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import TheHeader from './layouts/TheHeader.vue'
+import TheView from './layouts/TheView.vue'
+</script>
 
 <style lang="scss" scoped></style>
