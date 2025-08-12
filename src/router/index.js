@@ -1,4 +1,4 @@
-import HomeView from '@/components/views/HomeView.vue'
+import HomeView from '@/views/HomeView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
