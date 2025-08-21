@@ -7,7 +7,7 @@ import { useRouter } from 'vue-router'
  */
 
 /**
- * useAccess()를 통해서 매번 새로운 객체를 만들어쓰고 있는데 그 이유는 최상위 스코프에 만들어쓰게되면 useAccess()의 호출 시점이 피니아 저장소 생성시점보다 앞서게 되어 오류를 일으킴.
+ * useAccess()를 통해서 매번 새로운 객체를 만들어쓰고 있는데(#22) 그 이유는 최상위 스코프에 만들어쓰게되면 useAccess()의 호출 시점이 피니아 저장소 생성시점보다 앞서게 되어 오류를 일으킴.
  * 따라서 더 나은 방법을 찾기 전까지는 어쩔수 없을듯. useRouter()도 마찬가지임.
  */
 
@@ -38,7 +38,8 @@ instance.interceptors.response.use(
     console.log('response 인터셉터 진입 ', error.message)
 
     if (!error.response) {
-      return Promise.reject('객체 불량')
+      console.log('401외 에러임')
+      return Promise.reject(error)
     }
     const response = error.response
 
