@@ -15,6 +15,11 @@
         </RouterLink>
       </div>
       <SearchBox class="flex-1 flex justify-center" />
+      <div class="flex">
+        <RouterLink to="/boards">
+          <div>게시판</div>
+        </RouterLink>
+      </div>
       <div class="flex-1 flex justify-end">
         <ul class="flex">
           <li>
