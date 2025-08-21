@@ -14,13 +14,20 @@
           />
         </RouterLink>
       </div>
-      <SearchBox class="flex-1 flex justify-center" />
-      <div class="flex">
+      <SearchBox class="flex-2 flex justify-center m-2" />
+      <div class="flex-1 flex m-2 justify-center">
         <RouterLink to="/boards">
           <div>게시판</div>
         </RouterLink>
       </div>
-      <div class="flex-1 flex justify-end">
+
+      <div class="flex-1 flex justify-center m-2">
+        <RouterLink :to="{ name: 'MyPage' }">
+          <div>my page</div>
+        </RouterLink>
+      </div>
+
+      <div class="flex-1 flex justify-center">
         <ul class="flex">
           <li>
             <RouterLink to="#">Login</RouterLink>

@@ -1,7 +1,9 @@
 <template>
-  <RouterLink :to="{ name: 'BoardPosts', params: { id: board.id } }">
-    <div>{{ board.name }}</div>
-  </RouterLink>
+  <div class="bg-white m-1">
+    <RouterLink :to="{ name: 'BoardPosts', params: { id: board.id } }">
+      <div class="flex justify-startn pl-3">{{ board.name }}</div>
+    </RouterLink>
+  </div>
 </template>
 
 <script setup>
