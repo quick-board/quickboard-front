@@ -1,6 +1,6 @@
 <template>
-  <div class="bg-white m-1">
-    <RouterLink :to="{ name: 'BoardPosts', params: { id: board.id } }">
+  <div class="m-1 transition-colors duration-500 ease-in-out hover:bg-green-300">
+    <RouterLink :to="{ name: 'BoardPosts', params: { boardId: board.id } }">
       <div class="flex justify-startn pl-3">{{ board.name }}</div>
     </RouterLink>
   </div>

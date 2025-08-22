@@ -23,7 +23,7 @@ const routes = [
         component: BoardHomeView,
       },
       {
-        path: '/:id/posts',
+        path: '/:boardId/posts',
         name: 'BoardPosts',
         component: BoardPostsView,
       },
