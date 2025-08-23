@@ -1,18 +1,14 @@
 <template>
   <div>
-    <header class="bg-red-300">헤더</header>
+    <BoardTopBar />
     <main class="overflow-auto">
-      <PostListPanel :boardId="route.params.boardId"></PostListPanel>
+      <RouterView></RouterView>
     </main>
-    <footer class="bg-yellow-300">푸터</footer>
   </div>
 </template>
 
 <script setup>
-import PostListPanel from '@/components/post/PostListPanel.vue'
-import { useRoute } from 'vue-router'
-
-const route = useRoute()
+import BoardTopBar from '@/components/board/BoardTopBar.vue'
 </script>
 
 <style lang="scss" scoped></style>

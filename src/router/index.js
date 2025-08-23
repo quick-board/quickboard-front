@@ -1,10 +1,12 @@
 import BoardHomeView from '@/views/board/BoardHomeView.vue'
+import BoardPostFormView from '@/views/board/board_post/BoardPostFormView.vue'
 import BoardPostsView from '@/views/board/BoardPostsView.vue'
 import BoardView from '@/views/BoardView.vue'
 import HomeView from '@/views/HomeView.vue'
 import MyPageHomeView from '@/views/my_page/MyPageHomeView.vue'
 import MyPageView from '@/views/MyPageView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import BoardPostHomeView from '@/views/board/board_post/BoardPostHomeView.vue'
 
 const routes = [
   {
@@ -23,9 +25,21 @@ const routes = [
         component: BoardHomeView,
       },
       {
-        path: '/:boardId/posts',
+        path: ':boardId/posts',
         name: 'BoardPosts',
         component: BoardPostsView,
+        children: [
+          {
+            path: '',
+            name: 'BoardPostHome',
+            component: BoardPostHomeView,
+          },
+          {
+            path: 'new',
+            name: 'BoardPostsCreate',
+            component: BoardPostFormView,
+          },
+        ],
       },
     ],
   },
