@@ -1,7 +1,9 @@
 <template>
-  <div>나는 쓴다 글</div>
+  <Tiptap />
 </template>
 
-<script setup></script>
+<script setup>
+import Tiptap from '@/components/tiptap/Tiptap.vue'
+</script>
 
 <style lang="scss" scoped></style>

@@ -1,0 +1,25 @@
+.tiptap p {
+  @apply my-4 first:mt-0 last:mb-0 text-base leading-relaxed;
+}
+
+.tiptap h1 {
+  @apply text-3xl font-bold mt-8 mb-4 first:mt-0 last:mb-0;
+}
+.tiptap h2 {
+  @apply text-2xl font-semibold mt-6 mb-3;
+}
+.tiptap ul {
+  @apply list-disc list-inside my-4 pl-4;
+}
+.tiptap ol {
+  @apply list-decimal list-inside my-4 pl-4;
+}
+.tiptap blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-600;
+}
+.tiptap code {
+  @apply bg-gray-100 px-1 rounded;
+}
+.tiptap pre {
+  @apply bg-zinc-900 text-zinc-100 p-4 rounded-lg overflow-x-auto;
+}
