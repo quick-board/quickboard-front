@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <div class="min-h-dvh flex flex-col">
     <BoardTopBar />
-    <main class="overflow-auto">
+    <main class="overflow-auto flex-1">
       <RouterView></RouterView>
     </main>
   </div>
