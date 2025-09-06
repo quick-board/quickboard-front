@@ -12,7 +12,7 @@ const useAxios = (config, options = { registerWatch: false, immediate: false }) 
     if (!body.value) {
       return null
     }
-    return Object.hasOwn(body.value, 'content') ? body.value.content : body.value
+    return Object.hasOwn(body.value, 'page') ? body.value.content : body.value
   })
   const page = computed(() => {
     if (!body.value) {

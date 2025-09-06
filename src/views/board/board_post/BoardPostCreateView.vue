@@ -3,7 +3,7 @@
 </template>
 
 <script setup>
-import Tiptap from '@/components/tiptap/Tiptap.vue'
+import Tiptap from '@/components/tiptap/create/CreateForm.vue'
 </script>
 
 <style lang="scss" scoped></style>

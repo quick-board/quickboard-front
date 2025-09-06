@@ -47,14 +47,14 @@
 <script setup>
 import { useEditor, EditorContent } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
-import TiptapButtonGroup from './TiptapButtonGroup.vue'
-import AppLoading from '../common/AppLoading.vue'
+import TiptapButtonGroup from './CreateFormButton.vue'
+import AppLoading from '@/components/common/AppLoading.vue'
 import FileHandler from '@tiptap/extension-file-handler'
 import Image from '@tiptap/extension-image'
 import { useRoute, useRouter } from 'vue-router'
 import useAxios from '@/composables/useAxios'
 import { computed, ref } from 'vue'
-import AppError from '../common/AppError.vue'
+import AppError from '@/components/common/AppError.vue'
 
 const router = useRouter()
 const route = useRoute()

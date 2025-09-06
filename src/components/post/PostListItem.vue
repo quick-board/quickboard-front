@@ -1,6 +1,6 @@
 <template>
   <div class="transition-colors duration-500 ease-in-out hover:bg-red-300">
-    <RouterLink to="#" class="flex">
+    <RouterLink :to="arriveAt" class="flex">
       <div class="flex-6 justify-center items-center">
         <p>{{ viewingTitle }}</p>
       </div>
@@ -30,8 +30,10 @@ const props = defineProps({
 })
 
 const {
-  post: { profileNickname: nickname, title, likes, createdAt },
+  post: { id, profileNickname: nickname, title, likes, createdAt },
 } = props
+
+const arriveAt = { name: 'BoardPostDisplay', params: { postId: id } }
 
 const viewingTitle = computed(() => useTruncate(title, 20))
 const viewingNickname = computed(() => (nickname ? useTruncate(nickname, 10) : '익명'))
