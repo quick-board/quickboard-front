@@ -28,11 +28,24 @@
       </div>
 
       <div class="flex-1 flex justify-center">
-        <ul class="flex">
-          <li>
-            <RouterLink to="#">Login</RouterLink>
-          </li>
-        </ul>
+        <template v-if="isValidated">
+          <ul class="flex space-x-3">
+            <li>
+              <p>{{ details.nickname }}님</p>
+            </li>
+            <li>
+              <p>Logout</p>
+            </li>
+          </ul>
+        </template>
+
+        <template v-else>
+          <ul class="flex">
+            <li>
+              <RouterLink to="/login">Login</RouterLink>
+            </li>
+          </ul>
+        </template>
       </div>
     </nav>
   </header>
@@ -40,6 +53,11 @@
 
 <script setup>
 import SearchBox from '@/components/common/SearchBox.vue'
+import { useAccessStore } from '@/stores/access'
+import { storeToRefs } from 'pinia'
+
+const store = useAccessStore()
+const { isValidated, details } = storeToRefs(store)
 </script>
 
 <style lang="scss" scoped></style>
