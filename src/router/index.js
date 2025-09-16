@@ -8,6 +8,7 @@ import MyPageView from '@/views/MyPageView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import BoardPostHomeView from '@/views/board/board_post/BoardPostHomeView.vue'
 import BoardPostDisplayView from '@/views/board/board_post/BoardPostDisplayView.vue'
+import LoginView from '@/views/LoginView.vue'
 
 const routes = [
   {
@@ -61,6 +62,12 @@ const routes = [
         component: MyPageHomeView,
       },
     ],
+  },
+
+  {
+    path: '/login',
+    name: 'Login',
+    component: LoginView,
   },
 ]
 
