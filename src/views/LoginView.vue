@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import LoginForm from '@/components/login/LoginForm.vue'
+import LoginForm from '@/components/auth/LoginForm.vue'
 import useAxios from '@/composables/useAxios'
 import { useAccessStore } from '@/stores/access'
 import { ref } from 'vue'

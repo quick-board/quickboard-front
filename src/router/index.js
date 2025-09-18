@@ -9,6 +9,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import BoardPostHomeView from '@/views/board/board_post/BoardPostHomeView.vue'
 import BoardPostDisplayView from '@/views/board/board_post/BoardPostDisplayView.vue'
 import LoginView from '@/views/LoginView.vue'
+import SignUpView from '@/views/SignUpView.vue'
 
 const routes = [
   {
@@ -68,6 +69,12 @@ const routes = [
     path: '/login',
     name: 'Login',
     component: LoginView,
+  },
+
+  {
+    path: '/sign-up',
+    name: 'SignUp',
+    component: SignUpView,
   },
 ]
 
