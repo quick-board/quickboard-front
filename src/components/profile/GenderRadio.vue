@@ -6,8 +6,8 @@
 import BaseRadio from '@/components/common/BaseRadio.vue'
 
 const genderItems = [
-  { displayName: '남', value: 'male' },
-  { displayName: '여', value: 'female' },
+  { displayName: '남', value: 'MALE' },
+  { displayName: '여', value: 'FEMALE' },
 ]
 
 const model = defineModel()
