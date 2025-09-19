@@ -16,6 +16,9 @@
           :need-check="true"
         />
       </div>
+      <div v-if="usernameState === 'fail'" class="flex justify-center items-center">
+        <error-message message="중복 아이디"></error-message>
+      </div>
 
       <!-- 패스워드 -->
       <div class="flex justify-between items-center space-x-10">
@@ -43,6 +46,9 @@
           :label-attrs="{ value: 'nickname' }"
           :need-check="true"
         />
+      </div>
+      <div v-if="nicknameState === 'fail'" class="flex justify-center items-center">
+        <error-message message="중복 닉네임"></error-message>
       </div>
 
       <!-- 성 -->
@@ -103,6 +109,7 @@ import useAxios from '@/composables/useAxios'
 import { computed, ref, unref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import StatefulInput from '@/components/common/StatefulInput.vue'
+import ErrorMessage from '../common/ErrorMessage.vue'
 
 const router = useRouter()
 
@@ -118,9 +125,6 @@ const passwordState = ref('idle')
 const nicknameState = ref('idle')
 const firstnameState = ref('idle')
 const lastnameState = ref('idle')
-
-const usernameCheck = computed(() => usernameState.value === 'success')
-const nicknameCheck = computed(() => nicknameState.value === 'success')
 
 //username
 const usernameParams = computed(() => ({
@@ -194,17 +198,56 @@ watch(passwordState, (change) => {
   }
 })
 
+const missingFields = computed(() => {
+  const arr = []
+  if (usernameState.value !== 'success') arr.push('아이디')
+  if (passwordState.value !== 'success') arr.push('비밀번호')
+  if (nicknameState.value !== 'success') arr.push('닉네임')
+  if (firstnameState.value !== 'success') arr.push('성')
+  if (lastnameState.value !== 'success') arr.push('이름')
+  if (!gender.value?.trim()) arr.push('성별')
+  return arr
+})
+
+const isFormValid = computed(() => missingFields.value.length === 0)
+
 const handelCancel = () => {
   router.push({ name: 'home' })
 }
 
-const handleSubmit = () => {
-  if (confirm('정말 가입하시겠습니까')) {
-    console.log('가입절차')
+const { execute } = useAxios(
+  { url: '/api/composition/sign-up', method: 'post' },
+  { registerWatch: false, immediate: false },
+)
+
+const handleSubmit = async () => {
+  console.log('가입절차')
+  if (!isFormValid.value) {
+    alert(missingFields.value.join(',') + '을(를) 채워주세요')
     return
   }
-  return
+  try {
+    await execute({
+      accountCreate: {
+        username: username.value,
+        password: password.value,
+      },
+      profileCreate: {
+        nickname: nickname.value,
+        firstname: firstname.value,
+        lastname: lastname.value,
+        gender: gender.value,
+      },
+    })
+    alert('가입이 완료되었습니다')
+    router.push({ name: 'home' })
+  } catch (error) {
+    console.log('error=', error)
+    return
+  }
 }
+
+//todo2 제출 코드 만들기
 </script>
 
 <style lang="scss" scoped></style>
