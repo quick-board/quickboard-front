@@ -16,7 +16,7 @@
     </div>
 
     <div class="grid grid-cols-2 items-center">
-      <div class="justify-self-start flex">
+      <div v-if="!isValidated" class="justify-self-start flex">
         <label for="guestPassword">
           비밀번호
         </label>
@@ -55,13 +55,16 @@ import { useRoute, useRouter } from 'vue-router'
 import useAxios from '@/composables/useAxios'
 import { computed, ref } from 'vue'
 import AppError from '@/components/common/AppError.vue'
+import { useAccessStore } from '@/stores/access'
+import { storeToRefs } from 'pinia'
 
 const router = useRouter()
 const route = useRoute()
 
+const {isValidated} = storeToRefs(useAccessStore())
+
 const routeOnPostPage = (response) => {
   console.log('postId=' + response.data)
-      //todo 라우팅
   router.push({ name: 'BoardPosts', params: { boardId: boardId.value } })
 }
 
@@ -87,7 +90,11 @@ const hasNoPassword = computed(() => {
   return '비밀번호 없음';
 });
 const formRequirements = [hasNoTitle];
-formRequirements.push(hasNoPassword) //todo 로그인된 상황에서는 없애면 될듯
+
+if(!isValidated.value){
+  formRequirements.push(hasNoPassword)
+}
+
 const reasonForReject = computed(() => {
   let reason = null;
   formRequirements.forEach(r => {
@@ -163,11 +170,19 @@ const submitEditorContent = () => {
     .filter((node) => node.attributes.src.startsWith('blob:'))
   replaceAllTempImageSrc(blobImages).then(() => {
     console.log('replaced content = ', editor.value.getJSON())
-    postAxios.execute({
+
+    const body = isValidated.value ?
+    {
+      title: postTitle.value,
+      content: JSON.stringify(editor.value.getJSON()),
+    } :
+    {
       title: postTitle.value,
       content: JSON.stringify(editor.value.getJSON()),
       guestPassword: guestPassword.value
-    })
+    }
+
+    postAxios.execute(body)
   })
 }
 

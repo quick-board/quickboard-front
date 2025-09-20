@@ -6,6 +6,7 @@
       v-model:content="commentContent"
       v-model:guestPassword="commentGuestPassword"
       @submitted="commentSubmit"
+      :is-member="isValidated"
     />
     <div>
       <app-list list-type="ol" :items="comments" class="p-3">
@@ -25,6 +26,8 @@ import CommentInput from './CommentInput.vue'
 import { ref } from 'vue'
 import AppList from '../common/AppList.vue'
 import CommentItem from './CommentItem.vue'
+import { useAccessStore } from '@/stores/access'
+import { storeToRefs } from 'pinia'
 
 const props = defineProps({
   postId: {
@@ -43,6 +46,8 @@ const {
   stateError,
 } = getComments
 
+const { isValidated } = storeToRefs(useAccessStore())
+
 const postComment = useAxios(
   { url: '/api/posts/' + props.postId + '/comments', method: 'post' },
   { registerWatch: false, immediate: false },
@@ -52,10 +57,17 @@ const commentContent = ref('')
 const commentGuestPassword = ref('')
 const commentSubmit = async () => {
   console.log('댓글 작성요청')
-  await postComment.execute({
-    content: commentContent.value,
-    guestPassword: commentGuestPassword.value,
-  })
+
+  const body = isValidated.value
+    ? {
+        content: commentContent.value,
+      }
+    : {
+        content: commentContent.value,
+        guestPassword: commentGuestPassword.value,
+      }
+
+  await postComment.execute(body)
   getComments.execute() //새로고침용
   commentContent.value = ''
   commentGuestPassword.value = ''

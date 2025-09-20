@@ -24,7 +24,7 @@
 
           <template v-if="isValidated">
             <li>
-              <RouterLink :to="{ name: 'MyPage' }">
+              <RouterLink to="/my-page">
                 <div>my page</div>
               </RouterLink>
             </li>
