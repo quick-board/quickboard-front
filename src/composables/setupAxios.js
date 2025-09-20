@@ -46,6 +46,7 @@ instance.interceptors.response.use(
     //리프레시 요청의 경우 401을 받으면 로그인 페이지로 이동
     if (response.config.url.includes('/auth/refresh')) {
       console.log('로그인페이지로 이동합니다')
+      useAccessStore().reset()
       useRouter().push('home') //todo 나중에 로그인 페이지로 변경
     }
 

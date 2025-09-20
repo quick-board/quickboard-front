@@ -2,10 +2,11 @@
   <article class="flex flex-col">
     <header class="flex-1 flex p-3">
       <input
+        v-if="!isMember"
         class="border"
         type="password"
         id="guestInput"
-        placeholder="비회원 비밀번호"
+        placeholder="댓글 비밀번호"
         v-model="guestPassword"
       />
     </header>
@@ -26,6 +27,10 @@
 <script setup>
 const content = defineModel('content')
 const guestPassword = defineModel('guestPassword')
+
+const props = defineProps({
+  isMember: Boolean,
+})
 
 const emits = defineEmits(['submitted'])
 </script>

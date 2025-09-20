@@ -57,9 +57,9 @@
           <span>성</span>
         </div>
         <stateful-input
-          v-model:value="firstname"
-          v-model:state="firstnameState"
-          :label-attrs="{ value: 'firstname' }"
+          v-model:value="lastname"
+          v-model:state="lastnameState"
+          :label-attrs="{ value: 'lastname' }"
         />
       </div>
 
@@ -69,9 +69,9 @@
           <span>이름</span>
         </div>
         <stateful-input
-          v-model:value="lastname"
-          v-model:state="lastnameState"
-          :label-attrs="{ value: 'lastname' }"
+          v-model:value="firstname"
+          v-model:state="firstnameState"
+          :label-attrs="{ value: 'firstname' }"
         />
       </div>
 
@@ -234,8 +234,8 @@ const handleSubmit = async () => {
       },
       profileCreate: {
         nickname: nickname.value,
-        firstname: firstname.value,
-        lastname: lastname.value,
+        firstName: firstname.value,
+        lastName: lastname.value,
         gender: gender.value,
       },
     })
@@ -246,8 +246,6 @@ const handleSubmit = async () => {
     return
   }
 }
-
-//todo2 제출 코드 만들기
 </script>
 
 <style lang="scss" scoped></style>
