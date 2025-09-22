@@ -1,4 +1,4 @@
-import { computed, isRef, ref, unref, watch } from 'vue'
+import { computed, isReactive, isRef, ref, unref, watch } from 'vue'
 import instance from './setupAxios'
 
 const useAxios = (config, options = { registerWatch: false, immediate: false }) => {
@@ -60,11 +60,10 @@ const useAxios = (config, options = { registerWatch: false, immediate: false }) 
     if (isRef(url)) {
       watchSources.push(url)
     }
-
-    if (isRef(params)) {
+    if (isRef(params) || isReactive(params)) {
       watchSources.push(params)
     }
-    if (isRef(headers)) {
+    if (isRef(headers) || isReactive(headers)) {
       watchSources.push(headers)
     }
     watch(watchSources, refresh, { immediate: true, deep: true }) //execute의 인수로 watchSources의 oldValue가 넘어감... 지금은 활용할 생각없으니 refresh()를 호출
