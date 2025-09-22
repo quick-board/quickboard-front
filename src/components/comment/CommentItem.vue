@@ -1,5 +1,5 @@
 <template>
-  <article class="border p-3">
+  <article class="p-3">
     <header>
       <simple-profile :profile-id="comment.profileId" :nickname="comment.nickname" />
     </header>
