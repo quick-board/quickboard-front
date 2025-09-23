@@ -3,27 +3,29 @@
     id="loginForm"
     @submit.prevent="$emit('submit')"
     method="post"
-    class="flex flex-col p-3 w-1/3"
     novalidate
+    class="flex w-full flex-col gap-3"
   >
     <base-input
-      class="flex-2 p-1 m-1 border rounded-md"
       :attrs="usernameAttrs"
       v-model="username"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
     />
     <base-input
-      class="flex-2 p-1 m-1 border rounded-md"
       :attrs="passwordAttrs"
       v-model="password"
+      class="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
     />
+
     <button
-      class="p-3 m-3 border rounded-md transition-colors duration-500 ease-in-out hover:bg-green-300"
       type="submit"
+      class="mt-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-700 shadow-sm transition-colors duration-200 hover:bg-green-300/80 focus:outline-none focus:ring-2 focus:ring-emerald-500 active:translate-y-px dark:border-slate-700 dark:bg-slate-700 dark:text-slate-100"
     >
       로그인
     </button>
   </form>
 </template>
+
 <script setup>
 import BaseInput from '@/components/common/BaseInput.vue'
 
@@ -42,7 +44,7 @@ const passwordAttrs = {
   autocomplete: 'current-password',
 }
 
-const emits = defineEmits(['submit'])
+defineEmits(['submit'])
 
 const username = defineModel('username')
 const password = defineModel('password')

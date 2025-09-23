@@ -20,7 +20,7 @@
         <label for="guestPassword">
           비밀번호
         </label>
-        <input id="guestPassword" class="border" v-model="guestPassword">
+        <input id="guestPassword" class="border" v-model="guestPassword" type="password">
       </input>
       </div>
 
@@ -62,10 +62,11 @@ const router = useRouter()
 const route = useRoute()
 
 const {isValidated} = storeToRefs(useAccessStore())
+const boardPath = computed(() => '/boards/' + boardId.value + '/posts')
 
 const routeOnPostPage = (response) => {
   console.log('postId=' + response.data)
-  router.push({ name: 'BoardPosts', params: { boardId: boardId.value } })
+  router.push(boardPath.value)
 }
 
 const boardId = computed(() => route.params.boardId)
@@ -214,7 +215,7 @@ const replaceTempImageSrc = async (node) =>
     const imageId = imageAxios.body.content.value.savedImages[0];
 
     console.log("imageId", imageId)
-    node.setAttribute({ src: 'http://localhost:8220/api/images/' + imageId })
+    node.setAttribute({ src: import.meta.env.VITE_API_BASE_URL + 'api/images/' + imageId })
 
     //blob url 리보크
     URL.revokeObjectURL(key);

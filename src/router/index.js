@@ -10,12 +10,17 @@ import BoardPostHomeView from '@/views/board/board_post/BoardPostHomeView.vue'
 import BoardPostDisplayView from '@/views/board/board_post/BoardPostDisplayView.vue'
 import LoginView from '@/views/LoginView.vue'
 import SignUpView from '@/views/SignUpView.vue'
+import { useAccessStore } from '@/stores/access'
+import { storeToRefs } from 'pinia'
 
 const routes = [
   {
     path: '/',
     name: 'home',
     component: HomeView,
+    beforeEnter: () => {
+      router.replace('/boards/1/posts')
+    },
   },
   {
     path: '/boards',
@@ -26,6 +31,9 @@ const routes = [
         path: '',
         name: 'BoardHome',
         component: BoardHomeView,
+        beforeEnter: () => {
+          router.replace('/boards/1/posts')
+        },
       },
       {
         path: ':boardId/posts',
@@ -61,6 +69,7 @@ const routes = [
         path: '',
         name: 'MyPageHome',
         component: MyPageHomeView,
+        meta: { requiresAuth: true },
       },
     ],
   },
@@ -81,6 +90,23 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: routes,
+})
+
+router.beforeEach((to, from, next) => {
+  if (to.matched.some((record) => record.meta.requiresAuth)) {
+    //로그인이 필요한 경로에 접근하면 검사
+    const { isValidated } = storeToRefs(useAccessStore())
+    if (!isValidated.value) {
+      //로그인 안된 경우
+      console.log(to.fullPath, '는 로그인이 필요합니다')
+      next({ name: 'Login' })
+    } else {
+      //로그인 된 경우
+      next()
+    }
+  } else {
+    next()
+  }
 })
 
 export default router

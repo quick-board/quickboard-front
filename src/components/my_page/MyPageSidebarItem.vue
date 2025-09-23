@@ -1,19 +1,34 @@
 <template>
-  <div class="bg-white m-1">
-    <RouterLink :to="{ name: menu.RouteName }">
-      <div class="flex justify-startn pl-3">{{ menu.name }}</div>
+  <div class="mx-1 my-0.5">
+    <RouterLink
+      :to="path"
+      class="group relative flex items-center gap-2 rounded-lg px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-200 dark:hover:bg-slate-800/70"
+    >
+      <span
+        class="pointer-events-none absolute inset-y-1 left-0 w-1 rounded-r bg-emerald-500 opacity-0 transition-opacity duration-150 group-hover:opacity-100 [aria-current='page']:opacity-100"
+      ></span>
+      <span
+        class="inline-block size-1.5 rounded-full bg-slate-300 group-hover:bg-emerald-500 [aria-current='page']:bg-emerald-500"
+        aria-hidden="true"
+      ></span>
+
+      <div class="truncate">{{ menu.name }}</div>
     </RouterLink>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
+
 const props = defineProps({
   menu: {
     type: Object,
     required: true,
-    validator: (v) => Object.hasOwn(v, 'name') && Object.hasOwn(v, 'routeName'),
+    validator: (v) => v && typeof v.name === 'string' && 'path' in v,
   },
 })
+
+const path = computed(() => props.menu.path)
 </script>
 
 <style lang="scss" scoped></style>
