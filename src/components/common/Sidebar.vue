@@ -2,7 +2,7 @@
   <div v-if="$slots.header">
     <slot name="header"></slot>
   </div>
-  <AppList :items="sidebarItems" :listType="listType">
+  <AppList v-bind="$attrs" :items="sidebarItems" :listType="listType">
     <template #item="itemWithIndex">
       <slot name="sidebarItem" v-bind="itemWithIndex"></slot>
     </template>

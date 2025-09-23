@@ -1,13 +1,27 @@
 <template>
   <AppLoading v-if="stateLoading" />
   <AppError v-else-if="stateError" :message="stateError.message" />
-  <div v-else>
-    <Sidebar listType="ul" :sidebarItems="content">
-      <template #sidebarItem="{ item, index }">
-        <BoardSidebarItem :board="item"></BoardSidebarItem>
-      </template>
-    </Sidebar>
-  </div>
+
+  <aside
+    v-else
+    class="rounded-xl border border-slate-200/70 bg-white/70 p-2.5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/60 sticky top-4 max-h-[calc(100vh-2rem)] overflow-auto"
+  >
+    <h2 class="mb-2.5 px-2 text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-200">
+      게시판
+    </h2>
+
+    <div class="divide-y divide-slate-200 dark:divide-slate-700/60">
+      <Sidebar
+        listType="ul"
+        :sidebarItems="content"
+        class="[&>ul]:my-0 [&>ul]:space-y-0.5 sm:[&>ul]:space-y-1"
+      >
+        <template #sidebarItem="{ item, index }">
+          <BoardSidebarItem :board="item" />
+        </template>
+      </Sidebar>
+    </div>
+  </aside>
 </template>
 
 <script setup>
